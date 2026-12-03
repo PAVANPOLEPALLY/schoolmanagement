@@ -15,7 +15,7 @@ export default function AdminDashboard() {
   const [stats, setStats] = useState<Record<string, number> | null>(null);
   const [chart, setChart] = useState<{ name: string; present: number; absent: number }[]>([]);
   const [examChart, setExamChart] = useState<{ subject: string; avg: number }[]>([]);
-  const { data: school } = useMySchool();
+  const { school } = useMySchool();
 
   useEffect(() => {
     (async () => {

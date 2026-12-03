@@ -8,7 +8,7 @@ import { Badge } from '@/components/ui/badge';
 import {
   ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid,
 } from 'recharts';
-import { useChildren } from '@/app/parent/page';
+import { useChildren } from '@/lib/children';
 import { supabase } from '@/lib/supabase';
 import { fetchReportCard } from '@/lib/report';
 import { generateReportCardPdf } from '@/lib/report-pdf';

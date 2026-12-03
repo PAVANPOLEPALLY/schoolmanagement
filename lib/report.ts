@@ -63,10 +63,10 @@ export async function fetchReportCard(studentId: string): Promise<ReportCardData
         (m: any) => m.examinations?.subject_id === subj.id && m.examinations?.term === term
       );
       if (mark) {
-        const max = Number(mark.examinations.max_marks) || 100;
+        const max = Number((mark.examinations as any).max_marks) || 100;
         termMarks[term] = { marks: mark.marks === null ? null : Number(mark.marks), max, absent: mark.is_absent };
         if (!mark.is_absent && mark.marks !== null) {
-          weightedSum += (Number(mark.marks) / max) * Number(mark.examinations.max_marks ? weightOf(mark.examinations) : 0);
+          weightedSum += (Number(mark.marks) / max) * weightOf(mark.examinations);
           weightTotal += weightOf(mark.examinations);
         }
       } else {

@@ -1,9 +1,8 @@
 'use client';
 
 import { useEffect, useState, useCallback } from 'react';
-import Link from 'next/link';
 import {
-  School, Users, GraduationCap, BadgeCheck, Clock, Ban, CheckCircle2, XCircle,
+  School as SchoolIcon, Users, GraduationCap, BadgeCheck, Clock, Ban, CheckCircle2, XCircle,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -14,16 +13,8 @@ import {
 import {
   Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle,
 } from '@/components/ui/dialog';
-import { DashboardShell, type NavItem } from '@/components/dashboard-shell';
 import { supabase, type School } from '@/lib/supabase';
 import { toast } from 'sonner';
-import { LayoutDashboard, School as SchoolIcon, Settings } from 'lucide-react';
-
-const NAV: NavItem[] = [
-  { href: '/super-admin', label: 'Dashboard', icon: LayoutDashboard },
-  { href: '/super-admin/schools', label: 'Schools', icon: SchoolIcon },
-  { href: '/super-admin/settings', label: 'Settings', icon: Settings },
-];
 
 interface Stats {
   total: number;
@@ -84,8 +75,7 @@ export default function SuperAdminDashboard() {
   };
 
   return (
-    <DashboardShell navItems={NAV} title="Platform Owner">
-      <div className="space-y-6">
+    <div className="space-y-6">
         <div>
           <h1 className="text-2xl font-bold text-slate-900">Platform overview</h1>
           <p className="text-sm text-slate-500 mt-1">All schools across your platform.</p>
@@ -100,7 +90,7 @@ export default function SuperAdminDashboard() {
             <Card>
               <CardHeader className="flex flex-row items-center justify-between pb-2">
                 <CardTitle className="text-sm font-medium text-slate-600">Total schools</CardTitle>
-                <School className="h-4 w-4 text-blue-600" />
+                <SchoolIcon className="h-4 w-4 text-blue-600" />
               </CardHeader>
               <CardContent>
                 <div className="text-3xl font-bold">{stats?.total ?? 0}</div>
@@ -215,7 +205,6 @@ export default function SuperAdminDashboard() {
             </TableBody>
           </Table>
         </div>
-      </div>
 
       <Dialog open={!!selected} onOpenChange={(v) => !v && setSelected(null)}>
         <DialogContent>
@@ -274,6 +263,6 @@ export default function SuperAdminDashboard() {
           </div>
         </DialogContent>
       </Dialog>
-    </DashboardShell>
+    </div>
   );
 }
